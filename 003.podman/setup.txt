@@ -1,0 +1,7 @@
+podman pull postgres:latest
+podman run -d --name my-postgres \
+  -e POSTGRES_PASSWORD=mysecretpassword \
+  -p 5432:5432 \
+  -v postgres_data:/var/lib/postgresql:Z \
+  docker.io/library/postgres:latest
+postgresql://postgres:mysecretpassword@localhost:5432/postgres
